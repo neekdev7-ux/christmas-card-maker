@@ -284,7 +284,8 @@ function ringBell(){
   }catch(e){}
 }
 $('bellBtn').onclick=ringBell;
-window.addEventListener('load',()=>{setTimeout(ringBell,500);});
+window.addEventListener('load',()=>{setTimeout(ringBell,400);setTimeout(ringBell,1800);});
+['pointerdown','touchstart','keydown','scroll'].forEach(ev=>document.addEventListener(ev,function unlock(){ringBell();['pointerdown','touchstart','keydown','scroll'].forEach(e=>document.removeEventListener(e,unlock));},{once:false}));
 document.addEventListener('pointerdown',function once(){ringBell();document.removeEventListener('pointerdown',once);},{once:true});
 // bottom navigation
 document.querySelectorAll('.bottomnav button').forEach(btn=>btn.onclick=()=>{
