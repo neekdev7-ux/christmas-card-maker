@@ -2,7 +2,7 @@
 
 Free customized Christmas card maker. Choose a beautiful theme, add a name and message, and send your card on WhatsApp, Facebook, Instagram, Telegram and more.
 
-**Live site:** https://neekdev7-ux.github.io/christmas-card-maker/
+**Live site:** https://christmas-card-maker-gamma.vercel.app/
 
 Features:
 - 4 card themes (Snowy Village, Emerald Tree, Golden Reindeer, 3D Snowman)
