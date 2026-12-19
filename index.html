@@ -68,10 +68,26 @@ body{padding-bottom:96px}
 .wrap{padding-top:18px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#ffd166;color:#431407;font-weight:800;padding:13px 22px;border-radius:999px;box-shadow:0 14px 34px #000a;opacity:0;pointer-events:none;transition:.35s;z-index:70;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* UI/UX Pro Max redesign: glassmorphism + accessibility */
+:root{--gold:#ffd166;--ink:#fff;--muted:#d7e6ff;--glass:rgba(255,255,255,.13);--border:rgba(255,255,255,.24)}
+.panel{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px}
+label{color:var(--muted);letter-spacing:.02em}
+input,textarea,select{min-height:52px;border-radius:14px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--gold);outline-offset:2px;border-color:transparent}
+button,.share,.theme{min-height:48px}
+button:focus-visible,.share:focus-visible,.theme:focus-visible,.bottomnav button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.theme{border-radius:16px}
+.bottomnav button svg{width:25px;height:25px;fill:currentColor;filter:drop-shadow(0 3px 3px #0009)}
+.bottomnav button{min-height:56px}
+.sub{color:var(--muted)}
+.note{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.themes{grid-template-columns:repeat(2,1fr)}.theme img{height:110px}}
 </style>
 </head>
 <body>
-<canvas id="snow"></canvas><div class="appbar"><div class="logo">🎄</div><div><b>Christmas Card Maker</b><small>Free • Send on WhatsApp & social media</small></div><button class="bell" id="bellBtn" aria-label="Ring the Christmas bell">🔔</button></div>
+<canvas id="snow"></canvas><div class="appbar"><div class="logo" aria-hidden="true">🎄</div><div><b>Christmas Card Maker</b><small>Free • Send on WhatsApp & social media</small></div><button class="bell" id="bellBtn" aria-label="Ring the Christmas bell">🔔</button></div>
 <div class="wrap">
   <h1>🎄 Christmas Card Maker</h1>
   <p class="sub">Create a beautiful customized Christmas card and send it free on WhatsApp, Facebook, Telegram and more!</p>
@@ -271,11 +287,5 @@ document.querySelectorAll('.bottomnav button').forEach(btn=>btn.onclick=()=>{
   if(act==='facebook')window.open('https://www.facebook.com/profile.php?id=61593654343927','_blank');
 });
 </script>
-<nav class="bottomnav">
-<button data-act="create" class="on"><span>✏️</span>Create</button>
-<button data-act="themes"><span>🎨</span>Themes</button>
-<button data-act="share"><span>📤</span>Share</button>
-<button data-act="download"><span>⬇️</span>Download</button>
-<button data-act="facebook"><span>👍</span>Facebook</button>
-</nav><div class="toast" id="toast">🔔 Merry Christmas!</div></body>
+<nav class="bottomnav" aria-label="Main"><button data-act="create" class="on" aria-label="Create"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24 4l4 4L12 24H8v-4L24 4zm-2.5 2.5L10 18v2h2L23.5 8.5l-2-2zM6 26h20v2H6z"/></svg>Create</button><button data-act="themes" aria-label="Themes"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26c1.8 0 2.6-1.1 2.6-2.4 0-1-.5-1.6-.5-2.5 0-1.1.9-2 2.1-2H23a6 6 0 0 0 6-6C29 9.6 23.2 3 16 3zm-6.5 11a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6zm5-6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6zm7.5 1a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/></svg>Themes</button><button data-act="share" aria-label="Share"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 3a5 5 0 0 0-4.9 6.1L10.6 13a5 5 0 0 0 0 6l6.5 3.9A5 5 0 1 0 19 21.5l-6.3-3.8a5 5 0 0 0 0-3.4l6.3-3.8A5 5 0 1 0 22 3z"/></svg>Share</button><button data-act="download" aria-label="Download"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v15.6l-5.3-5.3-2.4 2.4L16 23.4l7.7-7.7-2.4-2.4L16 18.6V3zM7 25h18v4H7z"/></svg>Download</button><button data-act="facebook" aria-label="Facebook"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 29v-10h3.4l.5-4H20V12.4c0-1.1.3-1.9 2-1.9h1.9V6.9c-.3 0-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.8V15H13v4h3.4v10z"/></svg>Facebook</button></nav><div class="toast" id="toast">🔔 Merry Christmas!</div></body>
 </html>
