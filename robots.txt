@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://christmas-card-maker-gamma.vercel.app/sitemap.xml
