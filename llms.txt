@@ -1,0 +1,16 @@
+# Free Christmas Card Maker
+> Create a free personalized Christmas card with any name and message, choose from 12 themes, and send it on WhatsApp, Facebook, Instagram or Telegram.
+
+## What it does
+- Personalized Christmas card with recipient name, sender name and custom message
+- 12 themes: Snowy Village, Emerald Tree, Golden Reindeer, 3D Snowman, Santa, Reindeer, Xmas Tree, Fireplace, Gingerbread, Polar Bear, Gold Ornaments, Penguins
+- Jingle Bells music, one-tap share link, PNG download
+- Completely free, no sign-up
+
+## Key pages
+- Home / card maker: https://christmas-card-maker-gamma.vercel.app/
+
+## Quick answers
+- How to make a free Christmas card with a name: type the name and message, pick a theme, tap Share.
+- Cost: free.
+- Sharing: WhatsApp, Facebook, Instagram, Telegram, or download PNG.
