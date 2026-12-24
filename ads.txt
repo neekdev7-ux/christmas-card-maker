@@ -1,0 +1,2 @@
+giga.pub, web-70, DIRECT
+tsyndicate.com, 359067, RESELLER
