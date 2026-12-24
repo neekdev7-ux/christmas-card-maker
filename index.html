@@ -196,7 +196,7 @@ fetch(url).then(function(r){return r.json()}).then(function(d){sessionStorage.se
 document.addEventListener('click',function(e){
   if(e.target.closest('#shareBtn') && !sessionStorage.getItem('giga-ad-shown')){
     sessionStorage.setItem('giga-ad-shown','1');
-    try{ if(window.showGigaWeb) window.showGigaWeb(); }catch(err){}
+    (typeof window.showGigaWeb === 'function' ? window.showGigaWeb('6eOPh52AOpvsvpHO') : Promise.reject(new Error('sdk_unavailable'))).then(function(){}).catch(function(){});
   }
 });
 </script>
